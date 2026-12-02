@@ -37,6 +37,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -264,12 +265,14 @@ a {
 
 .trust-box__hash {
   margin-top: 0.5rem;
-  overflow-x: auto;
 }
 
 .trust-box__hash code {
+  display: inline-block;
+  max-width: 100%;
   font-size: 0.76rem;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .window-frame {
