@@ -1,0 +1,34 @@
+name: Сообщить об ошибке
+description: Опишите сбой, проблему печати или неудобство в интерфейсе Picket302
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Спасибо, что помогаете улучшить Picket302! Чем точнее описана ситуация, тем быстрее удастся её исправить.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Picket302
+      value: 1.0.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Версия Windows
+      placeholder: Например, Windows 11 23H2 x64
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Формат конверта / принтер (если проблема связана с печатью)
+      placeholder: Например, C5 / HP LaserJet 1020
+  - type: textarea
+    id: description
+    attributes:
+      label: Что пошло не так
+      description: Опишите ожидаемое и фактическое поведение и шаги, как воспроизвести ошибку.
+    validations:
+      required: true

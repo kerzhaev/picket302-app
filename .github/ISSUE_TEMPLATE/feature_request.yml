@@ -1,0 +1,12 @@
+name: Предложить улучшение
+description: Идея новой функции, формата бланка или улучшения удобства работы
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Что хотелось бы улучшить или добавить
+      description: Опишите вашу задачу и как это помогло бы в повседневной работе.
+    validations:
+      required: true

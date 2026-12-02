@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picket302 — печать почтовых конвертов, бланков и реестров ф.103 для Windows</title>
+  <meta name="description" content="Локальная программа для Windows 10/11: печать конвертов C6, DL, C5, C4 и произвольных бланков со штампом индекса Почты России, адресная книга, рассылки и реестр ф.103.">
+  <meta property="og:title" content="Picket302 — печать почтовых конвертов для Windows">
+  <meta property="og:description" content="Адресная книга, массовые рассылки, живое превью, индексный шрифт ZIPcode и реестр ф.103. Полностью локально, без облака и подписок.">
+  <meta property="og:image" content="assets/screenshots/main-window.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="Picket302 — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="none">
+            <rect x="1" y="1" width="24" height="18" rx="2" stroke="#0052A0" stroke-width="1.8" fill="#FFFFFF"/>
+            <path d="M2 3L13 11.5L24 3" stroke="#0052A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="17" y="4" width="5" height="4" fill="#B40000" rx="0.6"/>
+          </svg>
+        </span>
+        <span class="brand__name">Picket302</span>
+        <span class="brand__badge">beta</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация по странице">
+        <a href="#features">Возможности</a>
+        <a href="#screens">Интерфейс</a>
+        <a href="#start">Установка</a>
+        <a href="#feedback">Обратная связь</a>
+        <a href="#faq">Частые вопросы</a>
+      </nav>
+
+      <a class="btn btn--small btn--primary" href="https://github.com/kerzhaev/picket302-app/releases/latest/download/picket302-client-setup.exe">
+        Скачать
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__status">Публичная бета для Windows 10 / 11 (x64) · Версия 1.0.0-beta.1</p>
+          <h1>Печать почтовых конвертов и адресных бланков без облака и подписок</h1>
+          <p class="hero__lead">
+            Локальное приложение для офиса и делопроизводства: адресная книга отправителей и получателей,
+            живое превью конверта, индексный штамп Почты России (ZIPcode), массовые рассылки и реестр ф.103.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="https://github.com/kerzhaev/picket302-app/releases/latest/download/picket302-client-setup.exe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Скачать установщик (.exe)
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#feedback">
+              Оставить отзыв / баг
+            </a>
+          </div>
+
+          <p class="hero__meta">
+            53 МБ · Self-contained (отдельная установка .NET не нужна) · База SQLite хранится у вас на диске
+          </p>
+
+          <div class="trust-box">
+            <div class="trust-box__row">
+              <div>
+                <strong>Неподписанная бета:</strong> при первом запуске Windows SmartScreen может показать окно защиты.
+                Нажмите <em>«Подробнее»</em> → <em>«Выполнить в любом случае»</em>.
+              </div>
+              <button class="copy-btn" type="button" id="copy-hash" data-hash="EFBAA24C423110F8E53D6ACB753C36475203B79B283FB77BC7714F33A236D395">
+                Скопировать SHA-256
+              </button>
+            </div>
+            <div class="trust-box__hash" aria-label="Контрольная сумма SHA-256 установщика">
+              <code>SHA-256: EFBAA24C423110F8E53D6ACB753C36475203B79B283FB77BC7714F33A236D395</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <figure class="window-frame">
+            <div class="window-frame__bar" aria-hidden="true">
+              <span class="window-frame__dot"></span>
+              <span class="window-frame__dot"></span>
+              <span class="window-frame__dot"></span>
+              <span class="window-frame__title">Picket302 — Адресная книга и превью C5</span>
+            </div>
+            <img
+              src="assets/screenshots/main-window.png"
+              alt="Главное окно программы Picket302: панели отправителя и получателя, живое превью конверта C5, быстрый поиск и таблица контрагентов"
+              width="1280"
+              height="720"
+              class="zoomable"
+              loading="eager"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Что умеет программа в повседневной работе</h2>
+          <p>Сделана с оглядкой на реальную работу делопроизводителя: минимум кликов от выбора адресата до готового конверта.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-block feature-block--sender">
+            <h3>Две роли на одном экране: «От кого» и «Кому»</h3>
+            <p>
+              Отдельные справочники отправителей и получателей с цветовым разделением,
+              подстановкой прошлых индексов, подсказками полей и мгновенным поиском по названию
+              прямо над таблицей (а также последовательным поиском <kbd>Ctrl+F</kbd>).
+            </p>
+          </article>
+
+          <article class="feature-block feature-block--recipient">
+            <h3>Живое превью конверта и клипарты</h3>
+            <p>
+              Миниатюра конверта C5 на главном экране сразу показывает адреса, кодовый штамп индекса,
+              марку и логотип организации из встроенной библиотеки значков.
+            </p>
+          </article>
+
+          <article class="feature-block">
+            <h3>Массовые рассылки и реестр ф.103</h3>
+            <p>
+              Формируйте списки «Один ко многим» по категориям, настраивайте вид уведомления и число копий
+              в карточке отправления, выгружайте списки в Excel (<code>.xlsx</code>) и фиксируйте печать в журнале.
+            </p>
+          </article>
+
+          <article class="feature-block">
+            <h3>Индексный шрифт ZIPcode и бланки</h3>
+            <p>
+              Шрифт кодового штампа поставляется в комплекте с программой: индекс корректно выводится на печать
+              и в предпросмотре, а редактор почтовых бланков позволяет двигать текстовые блоки по координатам.
+            </p>
+          </article>
+
+          <article class="feature-block">
+            <h3>Настраиваемые таблицы под ваш монитор</h3>
+            <p>
+              Выбирайте видимые столбцы, ширину, порядок, размер кегля, высоту строк и цвета выделения —
+              настройки сохраняются между запусками.
+            </p>
+          </article>
+
+          <article class="feature-block">
+            <h3>Данные только на вашем диске</h3>
+            <p>
+              Никаких аккаунтов, серверов телеметрии и платных подписок. Вся адресная книга и история
+              печати хранятся локально в <code>%AppData%\Picket302</code> и переживают обновление установщика.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" class="section section--tinted">
+      <div class="container">
+        <div class="section__head">
+          <h2>Экраны приложения</h2>
+          <p>Реальные снимки окна Windows-приложения. Нажмите на картинку, чтобы открыть её крупнее.</p>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery__tabs" role="tablist" aria-label="Выбор экрана программы">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true"
+              data-img="assets/screenshots/main-window.png"
+              data-caption="Главный экран: отправитель, получатель, живое превью конверта C5, панель быстрого поиска и кнопка печати текущего конверта.">
+              Главный экран
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/counterparty-card.png"
+              data-caption="Карточка контрагента: реквизиты юр./физ. лица, коды ОКФС/ОКПО/ОКВЭД, адреса и пользовательские теги для макетов.">
+              Карточка контрагента
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/distribution-editor.png"
+              data-caption="Редактор массовой рассылки: отбор адресатов по категориям и быстрый подсчёт нужного числа конвертов.">
+              Новая рассылка
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/mail-card.png"
+              data-caption="Карточка отправления: категория, синхронизированный вид уведомления о вручении, формат конверта и число экземпляров.">
+              Параметры отправления
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/table-columns.png"
+              data-caption="Настройка столбцов и свойств таблицы: порядок, ширина, подсветка и отображение сетки.">
+              Столбцы таблиц
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/grid-appearance.png"
+              data-caption="Настройка вида таблиц: живые цветовые образцы фокуса, выделения и подсказки, кегль и высота строк.">
+              Цвета таблиц
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false"
+              data-img="assets/screenshots/clipart-picker.png"
+              data-caption="Встроенный клипарт: логотипы и почтовые метки для размещения на конверте.">
+              Клипарт
+            </button>
+          </div>
+
+          <figure class="gallery__viewer">
+            <img id="gallery-image" src="assets/screenshots/main-window.png"
+              alt="Главный экран программы Picket302" class="zoomable">
+            <figcaption id="gallery-caption">
+              Главный экран: отправитель, получатель, живое превью конверта C5, панель быстрого поиска и кнопка печати текущего конверта.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Как начать за 2 минуты</h2>
+          <p>Системные требования: Windows 10 или Windows 11 (64-бит), любой установленный в системе принтер.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <div>
+              <h3>Установите приложение</h3>
+              <p>Скачайте <code>picket302-client-setup.exe</code> со страницы релиза. Если SmartScreen спросит подтверждение — нажмите «Подробнее» → «Выполнить в любом случае».</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <div>
+              <h3>Заполните отправителя и получателей</h3>
+              <p>Укажите реквизиты своей организации в таблице «От кого» и добавьте одного или нескольких адресатов в «Кому».</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <div>
+              <h3>Проверьте на одном конверте</h3>
+              <p>Откройте «Предпросмотр и печать» (<kbd>F6</kbd>) или нажмите «Печать текущего конверта» (<kbd>F5</kbd>) и прогоните один пробный конверт на вашем принтере.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="feedback" class="section section--tinted">
+      <div class="container feedback-grid">
+        <div class="feedback-info">
+          <h2>Нужны ваши отзывы и сообщения об ошибках</h2>
+          <p>
+            Сейчас выходит первая публичная бета-версия. Если на вашем принтере съехали поля конверта,
+            неудобно устроена форма или вы столкнулись со сбоем — напишите об этом. Каждое замечание
+            пойдёт в ближайшие обновления.
+          </p>
+
+          <div class="feedback-links">
+            <a class="btn btn--primary" href="https://github.com/kerzhaev/picket302-app/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
+              Сообщить об ошибке (GitHub)
+            </a>
+            <a class="btn btn--secondary" href="https://github.com/kerzhaev/picket302-app/issues/new?template=feature_request.yml" target="_blank" rel="noopener">
+              Предложить улучшение
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/kerzhaev/picket302-app/issues" target="_blank" rel="noopener">
+              Посмотреть открытые задачи
+            </a>
+          </div>
+        </div>
+
+        <form class="report-helper" id="report-helper">
+          <h3>Подготовить описание проблемы</h3>
+          <p class="report-helper__hint">
+            Заполните пару полей — кнопка ниже откроет готовый черновик Issue на GitHub или скопирует текст в буфер обмена.
+          </p>
+
+          <label>
+            Краткая суть
+            <input type="text" id="rep-title" placeholder="Например: на конверте DL индекс сдвигается влево на принтере HP">
+          </label>
+
+          <div class="report-helper__row">
+            <label>
+              Версия Windows
+              <input type="text" id="rep-os" value="Windows 11 x64">
+            </label>
+            <label>
+              Формат конверта / принтер
+              <input type="text" id="rep-printer" placeholder="C5 / Kyocera M2040">
+            </label>
+          </div>
+
+          <label>
+            Что произошло и как повторить
+            <textarea id="rep-body" rows="3" placeholder="Шаги воспроизведения, ожидаемый и фактический результат..."></textarea>
+          </label>
+
+          <div class="report-helper__actions">
+            <button type="submit" class="btn btn--primary">Открыть на GitHub</button>
+            <button type="button" class="btn btn--secondary" id="copy-report">Скопировать текст</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Почему Windows пишет «Система защитила ваш компьютер» при запуске установщика?</summary>
+            <p>
+              Для бета-версии используется неподписанный сертификатом EV инсталлятор Inno Setup. Вы можете проверить
+              подлинность файла по контрольной сумме <code>SHA-256</code> выше, после чего нажать «Подробнее» → «Выполнить в любом случае».
+            </p>
+          </details>
+          <details>
+            <summary>Где хранятся адреса и сохранятся ли они при установке новой версии?</summary>
+            <p>
+              База SQLite (<code>picket302.db</code>) и ваши настройки лежат отдельно от папки программы — в <code>%AppData%\Picket302</code>.
+              Установщик при обновлении и даже удалении программы не трогает пользовательскую базу.
+            </p>
+          </details>
+          <details>
+            <summary>Нужно ли отдельно устанавливать .NET или шрифт индекса?</summary>
+            <p>
+              Нет. Сборка self-contained (всё необходимое уже внутри), а шрифт кодового штампа <code>ZIPcode.ttf</code>
+              устанавливается вместе с программой.
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли проверить печать без настоящего конверта?</summary>
+            <p>
+              Да — используйте «Предпросмотр и печать» (<kbd>F6</kbd>) либо распечатайте пробный макет на обычном листе А4 и приложите к конверту на просвет.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Picket302 · Публичная витрина и релизы</span>
+      <div class="footer__links">
+        <a href="https://github.com/kerzhaev/picket302-app/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="https://github.com/kerzhaev/picket302-app/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Увеличенный просмотр скриншота">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
