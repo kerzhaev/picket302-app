@@ -272,6 +272,7 @@ a {
   max-width: 100%;
   font-size: 0.76rem;
   white-space: normal;
+  word-break: break-all;
   overflow-wrap: anywhere;
 }
 
