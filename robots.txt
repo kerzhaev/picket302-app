@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kerzhaev.github.io/picket302-app/sitemap.xml
