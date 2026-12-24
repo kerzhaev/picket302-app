@@ -1,0 +1,5 @@
+# Манифест автообновлений Picket302 (обновляется автоматически при публикации релиза)
+version = 1.0.0.0
+url = https://github.com/kerzhaev/picket302-app/releases/download/v1.0.0-beta.1/picket302-client-setup.exe
+sha256 = EFBAA24C423110F8E53D6ACB753C36475203B79B283FB77BC7714F33A236D395
+notes = Публичная бета 1.0.0-beta.1: печать конвертов, бланков и реестров ф.103.

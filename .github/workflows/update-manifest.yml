@@ -1,0 +1,87 @@
+name: Update updates.txt manifest on release
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate updates.txt from latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, urllib.request
+
+          repo = "${{ github.repository }}"
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases/latest",
+              headers={"Accept": "application/vnd.github+json", "User-Agent": "Picket302-Release-Bot"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              rel = json.loads(r.read().decode("utf-8"))
+
+          tag = rel.get("tag_name", "")
+          # Преобразуем тег вида v1.2.3 или v1.2.3-beta.1 в числовой формат Version (1.2.3.0 / 1.2.3.1)
+          m = re.match(r"^v?(\d+\.\d+(?:\.\d+)?(?:\.\d+)?)", tag)
+          if not m:
+              raise SystemExit(f"Не удалось извлечь версию из тега: {tag}")
+          version = m.group(1)
+
+          exe_asset = next((a for a in rel.get("assets", []) if a["name"].lower().endswith(".exe")), None)
+          if not exe_asset:
+              raise SystemExit("В релизе не найден установщик .exe")
+
+          exe_url = exe_asset["browser_download_url"]
+          sha256 = ""
+
+          sums_asset = next((a for a in rel.get("assets", []) if a["name"].lower() == "sha256sums.txt"), None)
+          if sums_asset:
+              with urllib.request.urlopen(sums_asset["browser_download_url"], timeout=30) as r:
+                  text = r.read().decode("utf-8", errors="ignore")
+              hm = re.search(r"\b([0-9a-fA-F]{64})\b", text)
+              if hm:
+                  sha256 = hm.group(1).upper()
+
+          if not sha256:
+              h = hashlib.sha256()
+              with urllib.request.urlopen(exe_url, timeout=120) as r:
+                  while chunk := r.read(1024 * 1024):
+                      h.update(chunk)
+              sha256 = h.hexdigest().upper()
+
+          raw_notes = (rel.get("body") or rel.get("name") or f"Версия {version}").strip()
+          first_line = " ".join(line.strip(" -*#") for line in raw_notes.splitlines() if line.strip())[:240]
+
+          manifest = (
+              "# Манифест автообновлений Picket302 (обновляется автоматически при публикации релиза)\n"
+              f"version = {version}\n"
+              f"url = {exe_url}\n"
+              f"sha256 = {sha256}\n"
+              f"notes = {first_line}\n"
+          )
+          with open("updates.txt", "w", encoding="utf-8", newline="\n") as f:
+              f.write(manifest)
+          print(manifest)
+          PY
+
+      - name: Commit updated updates.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates.txt
+          if git diff --cached --quiet; then
+            echo "updates.txt unchanged"
+          else
+            git commit -m "chore(release): update updates.txt manifest"
+            git push
+          fi
